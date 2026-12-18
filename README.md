@@ -1,6 +1,8 @@
 # 把日子折成一座岛
 
-Three.js + papercraft 构建的可交互纸艺自然场景。仅在本地运行，无账号、后台或外部图片服务。
+Three.js + papercraft 构建的可交互纸艺自然场景。无账号、后台或外部图片服务。
+
+**在线体验**：<https://yanxin07.github.io/a-little-paper-island/>（GitHub Pages 免费托管，打开即用，无需安装）
 
 一座由纸片折成的小岛：14 棵交叉纸片树、层叠草坡、溪流、野花、岩石，共 141 组弹起纸艺构件，全部程序生成。
 点一下季节按钮，同一座岛会换成春、夏、秋、冬四种风貌；再点「此刻的光」，清晨或夕阳。
@@ -12,7 +14,7 @@ Three.js + papercraft 构建的可交互纸艺自然场景。仅在本地运行�
 | **秋 · 落叶沿溪** | **冬 · 薄雪留白** |
 | ![秋](docs/season-autumn.jpg) | ![冬](docs/season-winter.jpg) |
 
-## 启动
+## 本地启动
 
 在本目录运行：
 
@@ -22,6 +24,7 @@ npm start
 ```
 
 浏览器打开 http://127.0.0.1:4173 。不能直接双击 index.html，因为 ES Modules 需要 HTTP 服务。
+运行时不依赖 `node_modules`（three.js 已收录在 `vendor/three/`），`npm install` 只为验收脚本准备 Playwright。
 
 ## 操作
 
@@ -39,6 +42,7 @@ npm start
 - `src/seasons/config.js`：四季颜色、植物数量、天气和光线参数。
 - `src/harness.js`：papercraft 原始运行框架，保持原样。
 - `vendor/lib/`：papercraft 运行库，许可证见 `vendor/LICENSE-papercraft`。
+- `vendor/three/`：Three.js 0.187.0 构建产物（`three.module.js` + `three.core.js`），使项目可静态托管，许可证见 `vendor/three/LICENSE-three`。
 - `style.css` / `index.html`：中文界面与响应式布局。
 - `server.mjs`：仅监听 127.0.0.1 的静态预览服务。
 - `verify.mjs`：使用本机 Chrome 的浏览器验收脚本，运行 `npm test`。
@@ -54,7 +58,9 @@ npm start
 
 为兼容本机 Windows 图形驱动，场景层在启动后改用标准 PCF 阴影，关闭后期渲染目标的 MSAA 深度解析，并限制像素比到 1.25；未改动上游 harness 与运行库。与技能高质量 PCSS 模式相比，阴影边缘稍硬，但连续渲染稳定。
 
-画面度量工具的全屏结果包含大面积刻意保留的浅色留白与 HTML 界面，因此密度、明暗和焦点指标有警告；以实际桌面、手机和材质截图复核，未将这些警告称为通过。没有上线部署。
+画面度量工具的全屏结果包含大面积刻意保留的浅色留白与 HTML 界面，因此密度、明暗和焦点指标有警告；以实际桌面、手机和材质截图复核，未将这些警告称为通过。
+
+已部署到 GitHub Pages（main 分支根目录，`legacy` 构建）。线上地址已用真实浏览器验证：页面加载、141 组构件展开、四季切换均正常，零失败请求、零报错。
 
 来源：<https://github.com/xikhar/papercraft>（MIT）、Three.js 0.187.0（MIT）。
 
