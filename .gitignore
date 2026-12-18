@@ -1,0 +1,12 @@
+node_modules/
+frames/
+*.log
+
+# 第三方原版示例与技能包（非本项目代码，不随仓库分发）
+examples/
+.agents/
+# 调试脚本（tools/final.mjs 保留，用于生成四季成品图）
+tools/debug-*.mjs
+tools/px-diff.mjs
+# 依赖 examples/papertrails 的验收脚本（该示例未随仓库分发）
+verify-papertrails.mjs
