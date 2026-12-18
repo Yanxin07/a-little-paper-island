@@ -21,7 +21,7 @@ import * as THREE from 'three';
 import * as P2 from 'papercraft/lib/paperkit-2d.js';
 import {makeCard,paperMaterial} from 'papercraft/lib/paperkit-3d.js';
 import {createHarness} from './harness.js';
-import {SEASONS,SEASON_ORDER} from './seasons/config.js';
+import {SEASONS,SEASON_ORDER,AUTUMN_TONES} from './seasons/config.js';
 const standardShadowChunk=THREE.ShaderChunk.shadowmap_pars_fragment;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rnd=P2.rng(62411), TAU=Math.PI*2;
@@ -257,7 +257,7 @@ for(const key of SEASON_ORDER){
   const b=document.getElementById('season-'+key);
   if(b){seasonBtns[key]=b;b.onclick=()=>{if(season===key)return;setSeason(key);for(const k of SEASON_ORDER){const on=k===key;seasonBtns[k].classList.toggle('selected',on);seasonBtns[k].setAttribute('aria-pressed',String(on));}};}
 }
-function syncSeasonText(key){const S=SEASONS[key];const ch=document.getElementById('chapter-num');if(ch)ch.textContent=S.label;const title=document.getElementById('chapter-title');if(title)title.childNodes[0].nodeValue=`${S.label} · ${S.cn}`;const lab=document.querySelector('.scene-label');if(lab)lab.childNodes[1].nodeValue=` ${S.label}日溪谷 `;const ln=document.querySelector('.intro p');if(ln)ln.childNodes[0].nodeValue=S.line;}
+function syncSeasonText(key){const S=SEASONS[key];const ch=document.getElementById('chapter-num');if(ch)ch.textContent=S.label;const title=document.getElementById('chapter-title');if(title){title.childNodes[0].nodeValue=`${S.label} · ${S.cn}`;const en=title.querySelector('small');if(en&&S.enLine)en.textContent=S.enLine;}const lab=document.querySelector('.scene-label');if(lab)lab.childNodes[1].nodeValue=` ${S.label}日溪谷 `;const ln=document.querySelector('.intro p');if(ln)ln.childNodes[0].nodeValue=S.line;}
 function lighting(value){sunTarget=value;for(const [id,on] of [['morning',!value],['sunset',!!value]]){const b=document.getElementById(id);b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on));}}
 document.getElementById('morning').onclick=()=>lighting(0);document.getElementById('sunset').onclick=()=>lighting(1);document.getElementById('wind').onclick=wind;
 document.getElementById('reset').onclick=()=>{window.__papercraft.restart();window.__papercraft.resume();lighting(0);toast('把这一方自然，再展开一次。');};

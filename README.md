@@ -2,6 +2,16 @@
 
 Three.js + papercraft 构建的可交互纸艺自然场景。仅在本地运行，无账号、后台或外部图片服务。
 
+一座由纸片折成的小岛：14 棵交叉纸片树、层叠草坡、溪流、野花、岩石，共 141 组弹起纸艺构件，全部程序生成。
+点一下季节按钮，同一座岛会换成春、夏、秋、冬四种风貌；再点「此刻的光」，清晨或夕阳。
+没有建筑，没有预制风景图，也没有任何外部图片资源——所有纹理都是运行时画出来的。
+
+| 春 · 溪边初醒 | 夏 · 绿荫渐深 |
+|---|---|
+| ![春](docs/season-spring.jpg) | ![夏](docs/season-summer.jpg) |
+| **秋 · 落叶沿溪** | **冬 · 薄雪留白** |
+| ![秋](docs/season-autumn.jpg) | ![冬](docs/season-winter.jpg) |
+
 ## 启动
 
 在本目录运行：
@@ -32,6 +42,8 @@ npm start
 - `style.css` / `index.html`：中文界面与响应式布局。
 - `server.mjs`：仅监听 127.0.0.1 的静态预览服务。
 - `verify.mjs`：使用本机 Chrome 的浏览器验收脚本，运行 `npm test`。
+- `tools/final.mjs`：生成四季同机位成品图，输出到 `frames/`。
+- `docs/`：本 README 使用的四季截图。
 - `frames/`：验收截图与 `verification.json` 输出目录，由 `npm test` 生成，不随仓库分发。
 
 ## 实现与验证说明

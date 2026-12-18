@@ -5,7 +5,7 @@
 export const AUTUMN_TONES = ['#d9a860', '#c2874f', '#e8b455', '#b57049'];   // 金黄 / 赭橙 / 亮黄 / 暖赭
 export const SEASONS = {
   spring: {
-    label: '春', cn: '溪边初醒', en: 'SPRING',
+    label: '春', cn: '溪边初醒', en: 'SPRING', enLine: 'SPRING CREEK, AWAKE',
     line: '风翻开嫩叶，春天沿着溪水走来。',
     windLine: '风起了，听树叶轻轻翻页。',
     rippleText: '一点涟漪，慢慢散开。',
@@ -21,7 +21,7 @@ export const SEASONS = {
     snow: 0, ice: 0, fruit: 0,
   },
   summer: {
-    label: '夏', cn: '绿荫渐深', en: 'SUMMER',
+    label: '夏', cn: '绿荫渐深', en: 'SUMMER', enLine: 'SUMMER SHADE, DEEPENING',
     line: '树影慢慢移动，溪水替午后降温。',
     windLine: '风起了，树影慢慢移过两岸。',
     rippleText: '一点涟漪，慢慢散开。',
@@ -37,7 +37,7 @@ export const SEASONS = {
     snow: 0, ice: 0, fruit: 1,   // 树上结果实
   },
   autumn: {
-    label: '秋', cn: '落叶沿溪', en: 'AUTUMN',
+    label: '秋', cn: '落叶沿溪', en: 'AUTUMN', enLine: 'AUTUMN LEAVES, DRIFTING',
     line: '叶子把颜色留下，风把时间带走。',
     windLine: '风起了，几片叶子跟着风走。',
     rippleText: '一点涟漪，慢慢散开。',
@@ -53,7 +53,7 @@ export const SEASONS = {
     snow: 0, ice: 0, fruit: 0,
   },
   winter: {
-    label: '冬', cn: '薄雪留白', en: 'WINTER',
+    label: '冬', cn: '薄雪留白', en: 'WINTER', enLine: 'WINTER SNOW, STILL',
     line: '雪落得很轻，小岛暂时安静下来。',
     windLine: '风起了，枯草轻轻摇。',
     rippleText: '一点涟漪，慢慢散开。',
